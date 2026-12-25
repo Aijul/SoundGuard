@@ -1,0 +1,43 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Package release ZIP
+        shell: powershell
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $stageDir = Join-Path -Path $env:RUNNER_TEMP -ChildPath "SoundGuard-$tag"
+          $dataDir = Join-Path -Path $stageDir -ChildPath 'data'
+          New-Item -ItemType Directory -Path $dataDir -Force | Out-Null
+
+          foreach ($topFile in @('Install.bat', 'README.md', 'LICENSE')) {
+            if (Test-Path -LiteralPath $topFile) {
+              Copy-Item -LiteralPath $topFile -Destination $stageDir
+            }
+          }
+
+          Copy-Item -Path '.\data\*' -Destination $dataDir -Recurse -Force
+
+          $zipName = "SoundGuard-$tag.zip"
+          Compress-Archive -Path "$stageDir\*" -DestinationPath $zipName -Force
+          Write-Output "Created $zipName"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "Sound Guard ${{ github.ref_name }}"
+          generate_release_notes: true
+          files: SoundGuard-*.zip

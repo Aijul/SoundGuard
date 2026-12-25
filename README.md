@@ -1,47 +1,119 @@
 # Sound Guard
 
-Lightweight, open-source Windows 10/11 utility that stops Windows from automatically switching your default **Output (Speakers / Headphones)** and **Input (Microphone)** whenever a USB device — new or previously used — is plugged in (PS5 DualSense / DS5, webcams, headsets, VR headsets, docks, audio interfaces, etc.).
+[![CI](https://github.com/Aijul/SoundGuard/actions/workflows/ci.yml/badge.svg)](https://github.com/Aijul/SoundGuard/actions/workflows/ci.yml)
 
-## Why Sound Guard?
+Lightweight, zero-dependency Windows utility that stops Windows from automatically hijacking your default audio input (microphone) — and optionally your output (speakers/headphones) — whenever a USB device is plugged in.
 
-When you plug in a USB device with audio hardware (such as a PlayStation DualSense controller), Windows silently hijacks your **Default Playback Device**, **Default Recording Device**, and **Default Communications Device**.
-
-Sound Guard fixes this cleanly:
-
-- **Zero external dependencies:** Uses Windows' built-in Core Audio COM APIs directly — no PowerShell Gallery modules, no NuGet, no internet required, works on a fresh Windows install right out of the box.
-- **Guards both Output (Speakers / Headphones) and Input (Microphone):** Pick your main default Speaker/Headphone and your main default Microphone during setup, or choose Auto-Guard / Skip independently for each.
-- **Instant event-driven reaction:** Listens directly to Windows Core Audio notifications (`IMMNotificationClient`) and reverts unwanted switches in milliseconds across Console, Multimedia, and Communications roles.
+![Before and After Sound Guard](assets/before-after.svg)
 
 ## Quick Start (Windows 10 / 11)
 
-1. Download or clone this repository.
-2. Double-click **`install_startup.bat`**.
-3. Pick your main **Output (Speaker / Headphone)** and **Input (Microphone)** from the numbered list:
-   - **`[1..N]` (Recommended):** Lock a specific Speaker/Headphone or Microphone as your main default whenever it is connected (even if a DualSense or another USB device was already plugged in at boot).
-   - **`[0]` Auto-guard:** Block any newly plugged-in USB device (new or old) from stealing your current default, while still allowing intentional manual switches in Windows Sound Settings.
-   - **`[S]` Skip:** Leave that direction (Output or Input) unmanaged by Sound Guard.
-4. `install_startup.bat` installs Sound Guard to `%LOCALAPPDATA%\SoundGuard\`, registers it in Windows Startup, starts it silently in the background, and prints its live status to confirm it is running.
+1. Download the latest ZIP from [**Releases**](https://github.com/Aijul/SoundGuard/releases) (no Git required) and extract it to a permanent folder (for example `C:\Tools\SoundGuard\`).
+   - *Tip:* If Windows marks the downloaded ZIP as coming from the internet, right-click the ZIP → **Properties** → check **Unblock** → **OK** before extracting.
+2. Double-click **`Install.bat`** and choose an option:
+   - **`1` — Quick Install (recommended):** Immediately protects your current default microphone, sets up automatic startup at login, and starts Sound Guard in your system tray.
+   - **`2` — Setup Install (choose devices):** Lists all your connected microphones (and optionally speakers/headphones) so you can pick the exact device(s) to lock — great if you have many audio devices.
+   - **`3` — Uninstall Sound Guard:** Stops Sound Guard and removes it from Windows startup.
 
-## Managing Sound Guard
+## The Problem
 
-| File | What it does |
+Whenever you plug in a USB device that exposes audio endpoints (PlayStation DualSense controllers, webcams, USB headsets, VR headsets, docking stations, monitors, audio interfaces), Windows silently switches your **Default Device** and **Default Communications Device** to it without asking.
+
+## Key Features
+
+- **Instant, event-driven protection (0% idle CPU):** Subscribes directly to Windows Core Audio notifications (`IMMNotificationClient`) instead of polling every second. Reverts unwanted auto-switches in milliseconds — before Discord or a game grabs the wrong mic.
+- **Zero dependencies & zero internet downloads:** Uses built-in Windows Core Audio COM interfaces (`IMMDeviceEnumerator`, `IMMNotificationClient`, `IPolicyConfig`) via inline C#. No third-party PowerShell modules, no NuGet downloads.
+- **Guards microphones and (optionally) speakers/headphones:** Microphones are guarded by default; enable speaker/headphone protection during Setup Install or toggle it anytime from the tray icon.
+- **System tray icon with quick Pause / Resume:** Right-click the tray icon to see your locked mic, pause for 15 minutes / 1 hour / indefinitely, toggle output guarding, or open the log file.
+- **Clean Task Scheduler startup:** Runs silently at logon without copying scripts to your Startup folder and without requiring Administrator privileges.
+- **Rotating logs & CLI status:** Logs every arrival, switch, and revert to `%LOCALAPPDATA%\SoundGuard\soundguard.log`.
+
+## What Sound Guard Does — and Doesn't Do
+
+Transparency matters for any background Windows utility. Here is the exact footprint of Sound Guard:
+
+| Sound Guard DOES | Sound Guard DOES NOT |
 | --- | --- |
-| `install_startup.bat` | Runs interactive Speaker/Headphone + Mic setup, installs to Windows Startup, starts Sound Guard, and verifies status. |
-| `configure.bat` | Change your main Output (Speaker/Headphone) or Input (Microphone) anytime and restart Sound Guard. |
-| `status.bat` | Shows whether Sound Guard is running, your configured devices, current Windows defaults, and recent log entries. |
-| `uninstall_startup.bat` | Stops Sound Guard and removes it from Windows Startup. |
-| `sound_guard.bat` | Direct launcher (`--configure`, `--status`, `--stop`, `--debug` for live console output). |
-| `sound_guard.ps1` | Full open-source core engine using native Windows Core Audio APIs. |
+| Listen to Windows Core Audio endpoint events (`IMMNotificationClient`) | Connect to the internet, check for updates, or send telemetry |
+| Restore your default audio device via `IPolicyConfig::SetDefaultEndpoint` | Download third-party modules or binaries |
+| Store config, state, and a rotating log in `%LOCALAPPDATA%\SoundGuard\` | Record, listen to, or inspect any audio stream |
+| Register a current-user Task Scheduler task (`SoundGuard`) when you install | Require Administrator privileges or modify system drivers/registry keys |
+| Run a single transparent `data\SoundGuard.ps1` script you can read in any editor | Use obfuscation, base64 payloads, `Invoke-Expression`, or `-ExecutionPolicy Bypass` |
 
-## Troubleshooting
+## System Tray & Manual Switches
 
-- Double-click **`status.bat`** to verify Sound Guard is **RUNNING** and see the last few log lines from `%LOCALAPPDATA%\SoundGuard\sound_guard.log`.
-- To watch events live in a console window while plugging in a USB device (like a DualSense), run:
-  ```bat
-  sound_guard.bat --stop
-  sound_guard.bat --debug
-  ```
-- Config is stored in `%LOCALAPPDATA%\SoundGuard\config.json` and can be re-configured anytime with `configure.bat`.
+Right-click the green shield icon in your Windows notification area to:
+
+- See whether Sound Guard is **Active** or **Paused** and which microphone is locked.
+- **Pause** for 15 minutes, 1 hour, or indefinitely (turns the tray icon amber).
+- **Guard Microphones** / **Guard Speakers & Headphones** toggles (saved automatically to `config.json`).
+- **Open Log File** or **Open Sound Guard Folder**.
+- **Exit Sound Guard**.
+
+> **Note on manual switches right after plugging in a device:**
+> If you switch to a device that was *already connected*, Sound Guard immediately adopts your manual choice and protects it going forward. However, if you plug in a brand-new USB device and deliberately select it within the `arrivalGraceSeconds` window (default **15 seconds**), Sound Guard treats that switch as a Windows auto-switch and reverts it. To intentionally switch to a device right as you plug it in, click **Pause** in the tray icon (or wait 15 seconds, then select it).
+
+## Advanced CLI Options
+
+Power users can run `data\sound_guard.bat` from Command Prompt or PowerShell:
+
+```bat
+data\sound_guard.bat             :: Start Sound Guard with system tray icon
+data\sound_guard.bat --no-tray   :: Start Sound Guard without a tray icon
+data\sound_guard.bat --status    :: Show running state, locked devices, and revert count
+data\sound_guard.bat --list      :: List all active Recording and Playback devices
+data\sound_guard.bat --pause     :: Pause guarding until resumed
+data\sound_guard.bat --resume    :: Resume guarding
+data\sound_guard.bat --stop      :: Gracefully stop the running instance
+data\sound_guard.bat --version   :: Print Sound Guard version
+```
+
+## Configuration
+
+Settings are stored in `%LOCALAPPDATA%\SoundGuard\config.json` (see [`data\config.example.json`](data/config.example.json)):
+
+```json
+{
+  "guardCapture": true,
+  "guardPlayback": false,
+  "preferredMic": "",
+  "preferredSpeaker": "",
+  "arrivalGraceSeconds": 15,
+  "showTrayIcon": true
+}
+```
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| `guardCapture` | `true` | Protect Default and Communications Recording devices (microphones). |
+| `guardPlayback` | `false` | Protect Default and Communications Playback devices (speakers/headphones). |
+| `preferredMic` | `""` | Optional partial or full name of a mic to always enforce whenever connected. Leave blank for smart auto-guard. |
+| `preferredSpeaker` | `""` | Optional partial or full name of a speaker/headphone output to always enforce when `guardPlayback` is `true`. |
+| `arrivalGraceSeconds` | `15` | Window (in seconds) after a USB device arrives during which switches to it are reverted in auto-guard mode. |
+| `showTrayIcon` | `true` | Show the system tray icon with pause/resume controls. |
+
+## Logs & Troubleshooting
+
+- Logs are written to `%LOCALAPPDATA%\SoundGuard\soundguard.log` (automatically rotated at 1 MB).
+- Run `data\sound_guard.bat --list` to verify how Windows names your audio endpoints and which ones are currently Default.
+- If you hit a bug, please open a [Bug Report](../../issues/new?template=bug_report.yml) with your Windows version, `--status`, `--list`, and relevant log lines.
+
+## Uninstall
+
+Double-click **`Install.bat`** and choose option **`3` (Uninstall Sound Guard)**. It stops Sound Guard, removes the `SoundGuard` Task Scheduler task (and any legacy v1 Startup-folder copy), and leaves your audio settings untouched. You can optionally delete `%LOCALAPPDATA%\SoundGuard\` to remove config and log files.
+
+## Folder Structure
+
+```text
+SoundGuard/
+├── Install.bat      ← Double-click to install, configure devices, or uninstall
+├── README.md        ← Documentation
+├── LICENSE          ← MIT License
+└── data/            ← Internal scripts (you don't need to touch these)
+    ├── SoundGuard.ps1
+    ├── sound_guard.bat
+    └── config.example.json
+```
 
 ## License
 

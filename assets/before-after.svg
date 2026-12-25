@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340" role="img" aria-label="Before and After Sound Guard comparison">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="redHeader" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#ef4444"/>
+    </linearGradient>
+    <linearGradient id="greenHeader" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="880" height="340" rx="14" fill="url(#bg)"/>
+
+  <!-- Title -->
+  <text x="440" y="34" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">
+    Sound Guard — Stop Windows USB Audio Hijacking
+  </text>
+
+  <!-- LEFT CARD: WITHOUT SOUND GUARD -->
+  <rect x="24" y="54" width="404" height="262" rx="10" fill="#111827" stroke="#334155" stroke-width="1.5"/>
+  <rect x="24" y="54" width="404" height="36" rx="10" fill="url(#redHeader)"/>
+  <rect x="24" y="76" width="404" height="14" fill="url(#redHeader)"/>
+  <text x="42" y="78" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">
+    ✕  WITHOUT SOUND GUARD
+  </text>
+
+  <!-- Step 1 -->
+  <rect x="44" y="106" width="364" height="44" rx="7" fill="#1e293b" stroke="#475569"/>
+  <text x="58" y="125" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600">1. BEFORE PLUG-IN</text>
+  <text x="58" y="142" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="13">Default Mic:  Desk Mic (USB Audio Interface)</text>
+
+  <!-- Arrow -->
+  <line x1="226" y1="150" x2="226" y2="168" stroke="#64748b" stroke-width="2"/>
+  <polygon points="220,164 232,164 226,172" fill="#64748b"/>
+
+  <!-- Step 2 -->
+  <rect x="44" y="174" width="364" height="44" rx="7" fill="#1e293b" stroke="#f59e0b"/>
+  <text x="58" y="193" fill="#fbbf24" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600">2. USB DEVICE PLUGGED IN</text>
+  <text x="58" y="210" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="13">PS5 Controller / Webcam / Dock connected</text>
+
+  <!-- Arrow -->
+  <line x1="226" y1="218" x2="226" y2="236" stroke="#ef4444" stroke-width="2"/>
+  <polygon points="220,232 232,232 226,240" fill="#ef4444"/>
+
+  <!-- Step 3 -->
+  <rect x="44" y="242" width="364" height="58" rx="7" fill="#2b1215" stroke="#ef4444"/>
+  <text x="58" y="261" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">3. WINDOWS SILENTLY SWITCHES DEFAULT</text>
+  <text x="58" y="278" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">Default Mic:  Wireless Controller Mic</text>
+  <text x="58" y="293" fill="#f87171" font-family="Segoe UI, Arial, sans-serif" font-size="11">Discord / game / meeting grabs the wrong mic</text>
+
+  <!-- RIGHT CARD: WITH SOUND GUARD -->
+  <rect x="452" y="54" width="404" height="262" rx="10" fill="#111827" stroke="#334155" stroke-width="1.5"/>
+  <rect x="452" y="54" width="404" height="36" rx="10" fill="url(#greenHeader)"/>
+  <rect x="452" y="76" width="404" height="14" fill="url(#greenHeader)"/>
+  <text x="470" y="78" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">
+    ✓  WITH SOUND GUARD (EVENT-DRIVEN)
+  </text>
+
+  <!-- Step 1 -->
+  <rect x="472" y="106" width="364" height="44" rx="7" fill="#1e293b" stroke="#475569"/>
+  <text x="486" y="125" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600">1. IDLE AT 0% CPU (CORE AUDIO LISTENER)</text>
+  <text x="486" y="142" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="13">Locked Mic:  Desk Mic (USB Audio Interface)</text>
+
+  <!-- Arrow -->
+  <line x1="654" y1="150" x2="654" y2="168" stroke="#64748b" stroke-width="2"/>
+  <polygon points="648,164 660,164 654,172" fill="#64748b"/>
+
+  <!-- Step 2 -->
+  <rect x="472" y="174" width="364" height="44" rx="7" fill="#1e293b" stroke="#38bdf8"/>
+  <text x="486" y="193" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600">2. USB PLUG-IN → WINDOWS FIRES EVENT</text>
+  <text x="486" y="210" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="13">IMMNotificationClient catches switch in &lt;10 ms</text>
+
+  <!-- Arrow -->
+  <line x1="654" y1="218" x2="654" y2="236" stroke="#10b981" stroke-width="2"/>
+  <polygon points="648,232 660,232 654,240" fill="#10b981"/>
+
+  <!-- Step 3 -->
+  <rect x="472" y="242" width="364" height="58" rx="7" fill="#0d281f" stroke="#10b981"/>
+  <text x="486" y="261" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">3. INSTANTLY REVERTED</text>
+  <text x="486" y="278" fill="#d1fae5" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">Default Mic:  Desk Mic (USB Audio Interface)</text>
+  <text x="486" y="293" fill="#34d399" font-family="Segoe UI, Arial, sans-serif" font-size="11">Logged to %LOCALAPPDATA%\SoundGuard\soundguard.log</text>
+</svg>

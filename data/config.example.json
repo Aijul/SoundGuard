@@ -1,0 +1,8 @@
+{
+  "guardCapture": true,
+  "guardPlayback": false,
+  "preferredMic": "",
+  "preferredSpeaker": "",
+  "arrivalGraceSeconds": 15,
+  "showTrayIcon": true
+}

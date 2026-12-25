@@ -1,0 +1,20 @@
+name: Feature Request
+description: Suggest an improvement or new feature for Sound Guard
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      placeholder: Describe the frustration or use case...
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      placeholder: Describe how you'd like it to work...
+    validations:
+      required: true
