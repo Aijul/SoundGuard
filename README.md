@@ -49,8 +49,6 @@ Whenever you plug in a USB device that exposes audio endpoints (PlayStation Dual
 
 ## What Sound Guard Does — and Doesn't Do
 
-Transparency matters for any background Windows utility. Here is the exact footprint of Sound Guard:
-
 | Sound Guard DOES | Sound Guard DOES NOT |
 | --- | --- |
 | Listen to Windows Core Audio endpoint events (`IMMNotificationClient`) | Connect to the internet once installed, check for updates, or send telemetry |
