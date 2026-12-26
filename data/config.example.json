@@ -1,6 +1,6 @@
 {
   "guardCapture": true,
-  "guardPlayback": false,
+  "guardPlayback": true,
   "preferredMic": "",
   "preferredSpeaker": "",
   "arrivalGraceSeconds": 15,

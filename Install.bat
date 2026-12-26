@@ -11,6 +11,9 @@ if not exist "%PS_SCRIPT%" (
     exit /b 1
 )
 
+rem Unblock script if extracted from a downloaded GitHub ZIP (Mark-of-the-Web)
+powershell.exe -NoProfile -Command "Unblock-File -LiteralPath '%PS_SCRIPT%' -ErrorAction SilentlyContinue" >nul 2>&1
+
 :menu
 cls
 echo ============================================================
@@ -19,10 +22,12 @@ echo   Stop Windows from hijacking your audio devices on USB plug-in
 echo ============================================================
 echo.
 echo   1. Quick Install (recommended)
-echo      Uses your current default microphone and starts right away.
+echo      Protects your current default mic and speakers/headphones
+echo      right away and starts automatically at login.
 echo.
 echo   2. Setup Install (choose devices)
-echo      Pick a specific microphone (and optionally speakers/headphones).
+echo      Lists all your microphones and speakers/headphones so you
+echo      can pick exact devices (or skip / auto-guard either one).
 echo.
 echo   3. Uninstall Sound Guard
 echo      Stops Sound Guard and removes it from Windows startup.

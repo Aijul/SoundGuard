@@ -75,7 +75,7 @@ function Get-DefaultConfig {
     param()
     return [ordered]@{
         guardCapture        = $true
-        guardPlayback       = $false
+        guardPlayback       = $true
         preferredMic        = ''
         preferredSpeaker    = ''
         arrivalGraceSeconds = 15
@@ -1548,6 +1548,21 @@ function Show-AudioDeviceList {
     $devices | Select-Object Type, Default, DefaultCommunication, Name, Id | Format-Table -AutoSize
 }
 
+function Install-SoundGuardScript {
+    [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseShouldProcessForStateChangingFunctions', '', Justification = 'Internal installer helper.')]
+    [CmdletBinding()]
+    [OutputType([string])]
+    param()
+
+    Initialize-AppDirectory
+    $installedPath = Join-Path -Path $script:AppDataDir -ChildPath 'SoundGuard.ps1'
+    if (-not [string]::Equals($PSCommandPath, $installedPath, [System.StringComparison]::OrdinalIgnoreCase)) {
+        Copy-Item -LiteralPath $PSCommandPath -Destination $installedPath -Force
+    }
+    Unblock-File -LiteralPath $installedPath -ErrorAction SilentlyContinue
+    return $installedPath
+}
+
 function Invoke-QuickInstall {
     [CmdletBinding()]
     param()
@@ -1555,36 +1570,49 @@ function Invoke-QuickInstall {
     Add-CoreAudioType
     Stop-SoundGuardInstance
 
-    $cfg = Get-DefaultConfig
-    Initialize-AppDirectory
-    Save-SoundGuardConfig -Path $ConfigPath -Config $cfg
-
     $curMic = [SoundGuard.CoreAudio.CoreAudioApi]::GetDeviceNameById(
         [SoundGuard.CoreAudio.CoreAudioApi]::GetDefaultDeviceId(
             [SoundGuard.CoreAudio.EDataFlow]::eCapture,
             [SoundGuard.CoreAudio.ERole]::eConsole
         )
     )
+    $curOut = [SoundGuard.CoreAudio.CoreAudioApi]::GetDeviceNameById(
+        [SoundGuard.CoreAudio.CoreAudioApi]::GetDefaultDeviceId(
+            [SoundGuard.CoreAudio.EDataFlow]::eRender,
+            [SoundGuard.CoreAudio.ERole]::eConsole
+        )
+    )
 
-    Register-SoundGuardTask
+    $cfg = Get-DefaultConfig
+    $cfg.guardCapture = $true
+    $cfg.guardPlayback = $true
+    $cfg.preferredMic = $curMic
+    $cfg.preferredSpeaker = $curOut
+    Initialize-AppDirectory
+    Save-SoundGuardConfig -Path $ConfigPath -Config $cfg
+
+    $installedScript = Install-SoundGuardScript
+    Register-SoundGuardTask -ScriptPath $installedScript
 
     Start-Process -FilePath 'powershell.exe' -ArgumentList @(
         '-NoProfile',
         '-WindowStyle', 'Hidden',
         '-ExecutionPolicy', 'RemoteSigned',
-        '-File', $PSCommandPath
+        '-File', ('"{0}"' -f $installedScript)
     ) -WindowStyle Hidden
 
-    Write-Output ''
-    Write-Output 'Quick Install complete!'
-    Write-Output ('  Protected Mic : {0}' -f $(if ($curMic) { $curMic } else { '(current default)' }))
-    Write-Output ('  Config & Logs : {0}' -f $script:AppDataDir)
-    Write-Output 'Sound Guard is now running in your system tray and will start at login.'
+    Start-Sleep -Seconds 2
+
+    [Console]::WriteLine('')
+    [Console]::WriteLine('Quick Install complete!')
+    Show-SoundGuardStatus
+    [Console]::WriteLine('')
+    [Console]::WriteLine('Sound Guard is now running in your system tray and will start at login.')
 }
 
 function Select-AudioDevicePrompt {
     [CmdletBinding()]
-    [OutputType([string])]
+    [OutputType([hashtable])]
     param(
         [Parameter(Mandatory = $true)]
         [SoundGuard.CoreAudio.EDataFlow]$Flow,
@@ -1594,13 +1622,14 @@ function Select-AudioDevicePrompt {
 
     $devices = [SoundGuard.CoreAudio.CoreAudioApi]::ListDevices($Flow)
     if ($devices.Count -eq 0) {
-        Write-Output ('No active {0} devices found. Using auto-guard mode.' -f $Label)
-        return ''
+        [Console]::WriteLine(('No active {0} devices found. Using auto-guard mode.' -f $Label))
+        return @{ Enabled = $true; Preferred = '' }
     }
 
-    Write-Output ''
-    Write-Output ('Select your preferred {0}:' -f $Label)
-    Write-Output ('  [0] Auto-guard (always protect whichever {0} is currently default)' -f $Label)
+    [Console]::WriteLine('')
+    [Console]::WriteLine(('Select your preferred {0}:' -f $Label))
+    [Console]::WriteLine(('  [0] Auto-guard (protect whichever {0} is currently default)' -f $Label))
+    [Console]::WriteLine(('  [S] Skip (do not guard {0})' -f $Label))
 
     $defaultIdx = 0
     for ($i = 0; $i -lt $devices.Count; $i++) {
@@ -1609,34 +1638,38 @@ function Select-AudioDevicePrompt {
         if ($devices[$i].Default) {
             $defaultIdx = $num
         }
-        Write-Output ('  [{0}] {1}{2}' -f $num, $devices[$i].Name, $tag)
+        [Console]::WriteLine(('  [{0}] {1}{2}' -f $num, $devices[$i].Name, $tag))
     }
 
-    Write-Output ''
+    [Console]::WriteLine('')
     $prompt = if ($defaultIdx -gt 0) {
-        "Enter number (0-$($devices.Count), press Enter for [$defaultIdx])"
+        "Enter choice (0-$($devices.Count), S to skip, Enter for [$defaultIdx])"
     } else {
-        "Enter number (0-$($devices.Count), press Enter for [0])"
+        "Enter choice (0-$($devices.Count), S to skip, Enter for [0])"
     }
 
     while ($true) {
         $raw = Read-Host -Prompt $prompt
         if ([string]::IsNullOrWhiteSpace($raw)) {
             if ($defaultIdx -gt 0) {
-                return $devices[$defaultIdx - 1].Name
+                return @{ Enabled = $true; Preferred = $devices[$defaultIdx - 1].Name }
             }
-            return ''
+            return @{ Enabled = $true; Preferred = '' }
+        }
+        $trimmed = $raw.Trim()
+        if ($trimmed -match '^[Ss]$') {
+            return @{ Enabled = $false; Preferred = '' }
         }
         $parsed = 0
-        if ([int]::TryParse($raw.Trim(), [ref]$parsed)) {
+        if ([int]::TryParse($trimmed, [ref]$parsed)) {
             if ($parsed -eq 0) {
-                return ''
+                return @{ Enabled = $true; Preferred = '' }
             }
             if ($parsed -ge 1 -and $parsed -le $devices.Count) {
-                return $devices[$parsed - 1].Name
+                return @{ Enabled = $true; Preferred = $devices[$parsed - 1].Name }
             }
         }
-        Write-Output ('Please enter a number between 0 and {0}.' -f $devices.Count)
+        [Console]::WriteLine(('Invalid choice. Enter 0-{0}, S to skip, or press Enter.' -f $devices.Count))
     }
 }
 
@@ -1648,46 +1681,45 @@ function Invoke-SetupInstall {
     Stop-SoundGuardInstance
 
     $cfg = Get-DefaultConfig
-    $cfg.guardCapture = $true
-    $cfg.preferredMic = Select-AudioDevicePrompt -Flow ([SoundGuard.CoreAudio.EDataFlow]::eCapture) -Label 'microphone'
 
-    Write-Output ''
-    $guardOutRaw = Read-Host -Prompt 'Also guard speakers / headphones? (y/N)'
-    if ($guardOutRaw -match '^[Yy]') {
-        $cfg.guardPlayback = $true
-        $cfg.preferredSpeaker = Select-AudioDevicePrompt -Flow ([SoundGuard.CoreAudio.EDataFlow]::eRender) -Label 'speakers / headphones'
-    } else {
-        $cfg.guardPlayback = $false
-        $cfg.preferredSpeaker = ''
-    }
+    $micChoice = Select-AudioDevicePrompt -Flow ([SoundGuard.CoreAudio.EDataFlow]::eCapture) -Label 'microphone (Input)'
+    $cfg.guardCapture = [bool]$micChoice.Enabled
+    $cfg.preferredMic = [string]$micChoice.Preferred
+
+    $outChoice = Select-AudioDevicePrompt -Flow ([SoundGuard.CoreAudio.EDataFlow]::eRender) -Label 'speakers / headphones (Output)'
+    $cfg.guardPlayback = [bool]$outChoice.Enabled
+    $cfg.preferredSpeaker = [string]$outChoice.Preferred
 
     Initialize-AppDirectory
     Save-SoundGuardConfig -Path $ConfigPath -Config $cfg
 
-    Write-Output ''
-    Register-SoundGuardTask
+    $installedScript = Install-SoundGuardScript
+    [Console]::WriteLine('')
+    Register-SoundGuardTask -ScriptPath $installedScript
 
     Start-Process -FilePath 'powershell.exe' -ArgumentList @(
         '-NoProfile',
         '-WindowStyle', 'Hidden',
         '-ExecutionPolicy', 'RemoteSigned',
-        '-File', $PSCommandPath
+        '-File', ('"{0}"' -f $installedScript)
     ) -WindowStyle Hidden
 
-    Write-Output ''
-    Write-Output 'Setup Install complete!'
-    Write-Output ('  Guard Mic     : True ({0})' -f $(if ($cfg.preferredMic) { $cfg.preferredMic } else { 'Auto-guard' }))
-    Write-Output ('  Guard Output  : {0}{1}' -f $cfg.guardPlayback, $(if ($cfg.guardPlayback) { ' (' + $(if ($cfg.preferredSpeaker) { $cfg.preferredSpeaker } else { 'Auto-guard' }) + ')' } else { '' }))
-    Write-Output ('  Config & Logs : {0}' -f $script:AppDataDir)
-    Write-Output 'Sound Guard is now running in your system tray and will start at login.'
+    Start-Sleep -Seconds 2
+
+    [Console]::WriteLine('')
+    [Console]::WriteLine('Setup Install complete!')
+    Show-SoundGuardStatus
+    [Console]::WriteLine('')
+    [Console]::WriteLine('Sound Guard is now running in your system tray and will start at login.')
 }
 
 function Register-SoundGuardTask {
     [CmdletBinding()]
-    param()
+    param(
+        [string]$ScriptPath = $PSCommandPath
+    )
 
-    $scriptFullPath = $PSCommandPath
-    $argString = '-NoProfile -WindowStyle Hidden -ExecutionPolicy RemoteSigned -File "{0}"' -f $scriptFullPath
+    $argString = '-NoProfile -WindowStyle Hidden -ExecutionPolicy RemoteSigned -File "{0}"' -f $ScriptPath
 
     $action = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument $argString
     $trigger = New-ScheduledTaskTrigger -AtLogOn -User ([System.Security.Principal.WindowsIdentity]::GetCurrent().Name)
@@ -1708,7 +1740,7 @@ function Register-SoundGuardTask {
         -Force | Out-Null
 
     Write-Output ('Registered Task Scheduler task "{0}" to run at logon.' -f $script:TaskName)
-    Write-Output ('Script path: {0}' -f $scriptFullPath)
+    Write-Output ('Script path: {0}' -f $ScriptPath)
 }
 
 function Unregister-SoundGuardTask {
@@ -1723,11 +1755,13 @@ function Unregister-SoundGuardTask {
         Write-Output ('Task Scheduler task "{0}" was not installed.' -f $script:TaskName)
     }
 
-    # Clean up legacy v1 Startup folder copy if present
-    $legacyPath = Join-Path -Path $env:APPDATA -ChildPath 'Microsoft\Windows\Start Menu\Programs\Startup\sound_guard.bat'
-    if (Test-Path -LiteralPath $legacyPath) {
-        Remove-Item -LiteralPath $legacyPath -Force -ErrorAction SilentlyContinue
-        Write-Output ('Removed legacy Startup folder script: {0}' -f $legacyPath)
+    # Clean up legacy Startup folder copies if present
+    foreach ($legacyName in @('sound_guard.bat', 'SoundGuard.bat')) {
+        $legacyPath = Join-Path -Path $env:APPDATA -ChildPath ('Microsoft\Windows\Start Menu\Programs\Startup\' + $legacyName)
+        if (Test-Path -LiteralPath $legacyPath) {
+            Remove-Item -LiteralPath $legacyPath -Force -ErrorAction SilentlyContinue
+            Write-Output ('Removed legacy Startup folder script: {0}' -f $legacyPath)
+        }
     }
 }
 
