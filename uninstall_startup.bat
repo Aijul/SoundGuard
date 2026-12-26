@@ -1,26 +1,34 @@
 @echo off
 setlocal
 
-set "SOURCE=%~dp0sound_guard.bat"
+set "INSTALL_DIR=%LOCALAPPDATA%\SoundGuard"
+set "INSTALLED_PS=%INSTALL_DIR%\sound_guard.ps1"
+set "SOURCE_PS=%~dp0sound_guard.ps1"
 set "STARTUP_DIR=%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup"
-set "TARGET=%STARTUP_DIR%\sound_guard.bat"
+set "STARTUP_BAT=%STARTUP_DIR%\SoundGuard.bat"
+set "LEGACY_BAT=%STARTUP_DIR%\sound_guard.bat"
 
 echo Stopping Sound Guard...
-if exist "%SOURCE%" (
-    call "%SOURCE%" --stop
-) else if exist "%TARGET%" (
-    call "%TARGET%" --stop
-) else (
-    powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$tag = 'SOUNDGUARD_' + 'PS__'; Get-CimInstance Win32_Process -Filter 'Name=''powershell.exe''' | Where-Object { $_.ProcessId -ne $PID -and $_.CommandLine -like ('*' + $tag + '*') } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }"
+if exist "%INSTALLED_PS%" (
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%INSTALLED_PS%" -Stop
+) else if exist "%SOURCE_PS%" (
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%SOURCE_PS%" -Stop
 )
 
-if exist "%TARGET%" (
-    del /f /q "%TARGET%"
-    echo Removed from Windows Startup:
-    echo   %TARGET%
-) else (
-    echo Sound Guard was not found in Windows Startup.
+if exist "%STARTUP_BAT%" (
+    del /f /q "%STARTUP_BAT%"
+    echo Removed from Windows Startup: %STARTUP_BAT%
+)
+if exist "%LEGACY_BAT%" (
+    del /f /q "%LEGACY_BAT%"
+    echo Removed legacy startup entry: %LEGACY_BAT%
+)
+if exist "%INSTALLED_PS%" (
+    del /f /q "%INSTALLED_PS%"
+    echo Removed installed script: %INSTALLED_PS%
 )
 
-echo Done!
+echo.
+echo Sound Guard has been stopped and removed from Windows Startup.
+echo (Your saved config/log, if any, remain in %INSTALL_DIR% and can be deleted manually.)
 pause
