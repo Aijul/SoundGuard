@@ -5,90 +5,136 @@
   <!-- ================= LEFT CARDS ================= -->
 
   <!-- Top Left: USB Plug-in Event (Lavender) -->
-  <rect x="72" y="64" width="280" height="168" rx="12" fill="#f8fafc" stroke="#c7b2f0" stroke-width="2.5"/>
-  <text x="98" y="106" fill="#111827" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="21" font-weight="700">USB Plug-in Event</text>
-  <text x="98" y="138" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">Triggers when a headset,</text>
-  <text x="98" y="162" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">controller, webcam, or dock</text>
-  <text x="98" y="186" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">connects to Windows</text>
+  <rect x="64" y="64" width="286" height="168" rx="12" fill="#f8fafc" stroke="#c7b2f0" stroke-width="2.5"/>
+  <text x="90" y="106" fill="#111827" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="21" font-weight="700">USB Plug-in Event</text>
+  <text x="90" y="138" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">Triggers when a headset,</text>
+  <text x="90" y="162" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">controller, webcam, or dock</text>
+  <text x="90" y="186" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">connects to Windows</text>
 
   <!-- Mid Left: Auto-Switch Filter (Coral) -->
-  <rect x="72" y="262" width="280" height="168" rx="12" fill="#f8fafc" stroke="#ee7c6d" stroke-width="2.5"/>
-  <text x="98" y="304" fill="#111827" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="21" font-weight="700">Auto-Switch Filter</text>
-  <text x="98" y="336" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">Catches unwanted Windows</text>
-  <text x="98" y="360" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">switches and reverts them</text>
-  <text x="98" y="384" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">in under 10 milliseconds</text>
+  <rect x="64" y="268" width="286" height="168" rx="12" fill="#f8fafc" stroke="#ee7c6d" stroke-width="2.5"/>
+  <text x="90" y="310" fill="#111827" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="21" font-weight="700">Auto-Switch Filter</text>
+  <text x="90" y="342" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">Catches unwanted Windows</text>
+  <text x="90" y="366" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">switches and reverts them</text>
+  <text x="90" y="390" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">in under 10 milliseconds</text>
 
   <!-- Bottom Left: Tray & Pause (Royal Blue) -->
-  <rect x="72" y="460" width="280" height="168" rx="12" fill="#f8fafc" stroke="#528ce0" stroke-width="2.5"/>
-  <text x="98" y="502" fill="#111827" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="21" font-weight="700">Tray &amp; Pause</text>
-  <text x="98" y="534" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">Right-click the tray icon</text>
-  <text x="98" y="558" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">to pause, resume, or toggle</text>
-  <text x="98" y="582" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">mic and speaker guard</text>
+  <rect x="64" y="472" width="286" height="168" rx="12" fill="#f8fafc" stroke="#528ce0" stroke-width="2.5"/>
+  <text x="90" y="514" fill="#111827" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="21" font-weight="700">Tray &amp; Pause</text>
+  <text x="90" y="546" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">Right-click the tray icon</text>
+  <text x="90" y="570" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">to pause, resume, or toggle</text>
+  <text x="90" y="594" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">mic and speaker guard</text>
 
   <!-- ================= RIGHT CARDS ================= -->
 
   <!-- Top Right: Event Listener (Green) -->
-  <rect x="672" y="64" width="280" height="168" rx="12" fill="#f8fafc" stroke="#75c24a" stroke-width="2.5"/>
-  <text x="698" y="106" fill="#111827" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="21" font-weight="700">Event Listener</text>
-  <text x="698" y="138" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">Subscribes to Windows Core</text>
-  <text x="698" y="162" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">Audio notifications with</text>
-  <text x="698" y="186" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">0% CPU while idle</text>
+  <rect x="674" y="64" width="286" height="168" rx="12" fill="#f8fafc" stroke="#75c24a" stroke-width="2.5"/>
+  <text x="700" y="106" fill="#111827" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="21" font-weight="700">Event Listener</text>
+  <text x="700" y="138" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">Subscribes to Windows Core</text>
+  <text x="700" y="162" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">Audio notifications with</text>
+  <text x="700" y="186" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">0% CPU while idle</text>
 
   <!-- Mid Right: Device Lock (Sky Blue) -->
-  <rect x="672" y="258" width="280" height="168" rx="12" fill="#f8fafc" stroke="#8fc1eb" stroke-width="2.5"/>
-  <text x="698" y="300" fill="#111827" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="21" font-weight="700">Device Lock</text>
-  <text x="698" y="332" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">Protects both Default and</text>
-  <text x="698" y="356" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">Communications mic and</text>
-  <text x="698" y="380" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">speakers simultaneously</text>
+  <rect x="674" y="268" width="286" height="168" rx="12" fill="#f8fafc" stroke="#8fc1eb" stroke-width="2.5"/>
+  <text x="700" y="310" fill="#111827" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="21" font-weight="700">Device Lock</text>
+  <text x="700" y="342" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">Protects both Default and</text>
+  <text x="700" y="366" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">Communications mic and</text>
+  <text x="700" y="390" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">speakers simultaneously</text>
 
-  <!-- Bottom Right: Local Logs & Config (Violet) -->
-  <rect x="672" y="452" width="280" height="196" rx="12" fill="#f8fafc" stroke="#9e74d9" stroke-width="2.5"/>
-  <text x="698" y="494" fill="#111827" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="21" font-weight="700">Local &amp; Offline</text>
-  <text x="698" y="526" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">Zero internet downloads or</text>
-  <text x="698" y="550" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">third-party modules —</text>
-  <text x="698" y="574" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">config and logs stay local</text>
-  <text x="698" y="598" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">in %LOCALAPPDATA%</text>
+  <!-- Bottom Right: Local & Offline (Violet) -->
+  <rect x="674" y="472" width="286" height="184" rx="12" fill="#f8fafc" stroke="#9e74d9" stroke-width="2.5"/>
+  <text x="700" y="514" fill="#111827" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="21" font-weight="700">Local &amp; Offline</text>
+  <text x="700" y="546" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">Zero internet downloads or</text>
+  <text x="700" y="570" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">third-party modules —</text>
+  <text x="700" y="594" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">config and logs stay local</text>
+  <text x="700" y="618" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">in %LOCALAPPDATA%</text>
 
-  <!-- ================= CENTER BLOCK DIAGRAM ================= -->
-  <g stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round">
-    <!-- Top bar: Lavender (USB Plug-in Event) -->
-    <path d="M 400 264 H 624 Q 632 264 632 272 V 284 H 392 V 272 Q 392 264 400 264 Z" fill="#cbb5f5"/>
-    <!-- Second bar: Green (Event Listener) -->
-    <rect x="392" y="284" width="240" height="20" fill="#72c444"/>
-    <!-- Left column: Royal Blue (Tray & Pause) -->
-    <rect x="392" y="304" width="66" height="94" fill="#3b82f6"/>
-    <!-- Inner top bar: Coral (Auto-Switch Filter) -->
-    <rect x="458" y="304" width="174" height="24" fill="#f26d5b"/>
-    <!-- Main area: Sky Blue (Device Lock) -->
-    <rect x="458" y="328" width="174" height="70" fill="#90caf9"/>
-    <!-- Bottom bar: Violet (Local & Offline) -->
-    <path d="M 392 398 H 632 V 426 Q 632 434 624 434 H 400 Q 392 434 392 426 Z" fill="#9b6be8"/>
+  <!-- ================= CENTER VERTICAL AUDIO FLOW ================= -->
+
+  <!-- 1. TOP CENTER: USB Plug Icon -->
+  <g stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Metal connector tip -->
+    <rect x="492" y="102" width="40" height="24" rx="3" fill="#e2e8f0"/>
+    <rect x="501" y="110" width="6" height="7" fill="#1e293b" stroke="none"/>
+    <rect x="517" y="110" width="6" height="7" fill="#1e293b" stroke="none"/>
+    <!-- Lavender USB body -->
+    <rect x="484" y="126" width="56" height="44" rx="8" fill="#cbb5f5"/>
+    <!-- Strain relief -->
+    <rect x="498" y="170" width="28" height="14" rx="3" fill="#72c444"/>
+    <!-- Cable stub -->
+    <line x1="512" y1="184" x2="512" y2="200"/>
   </g>
 
-  <!-- ================= DASHED CONNECTORS & OPEN ARROWS ================= -->
+  <!-- Vertical flow arrow: USB -> Shield -->
+  <g fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="512" y1="210" x2="512" y2="262" stroke-dasharray="5 4"/>
+    <polyline points="504,254 512,263 520,254"/>
+  </g>
+
+  <!-- 2. MIDDLE CENTER: Sound Guard Shield with Audio Bars -->
+  <g stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round">
+    <!-- Left half of shield (Coral) -->
+    <path d="M 512 276 L 456 296 V 352 C 456 392 482 418 512 430 Z" fill="#f26d5b"/>
+    <!-- Right half of shield (Sky Blue) -->
+    <path d="M 512 276 L 568 296 V 352 C 568 392 542 418 512 430 Z" fill="#90caf9"/>
+    <!-- Inner center badge -->
+    <circle cx="512" cy="348" r="30" fill="#f8fafc"/>
+    <!-- Crisp audio waveform bars inside badge -->
+    <g stroke="#1e293b" stroke-width="3.2" stroke-linecap="round">
+      <line x1="496" y1="342" x2="496" y2="354"/>
+      <line x1="504" y1="334" x2="504" y2="362"/>
+      <line x1="512" y1="328" x2="512" y2="368"/>
+      <line x1="520" y1="336" x2="520" y2="360"/>
+      <line x1="528" y1="343" x2="528" y2="353"/>
+    </g>
+  </g>
+
+  <!-- Vertical flow arrow: Shield -> Mic & Speaker -->
+  <g fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="512" y1="442" x2="512" y2="494" stroke-dasharray="5 4"/>
+    <polyline points="504,486 512,495 520,486"/>
+  </g>
+
+  <!-- 3. BOTTOM CENTER: Microphone (Left) + Speaker (Right) -->
+  <!-- Microphone icon (Royal Blue) -->
+  <g stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="454" y="514" width="26" height="44" rx="13" fill="#3b82f6"/>
+    <path d="M 444 544 C 444 562 454 572 467 572 C 480 572 490 562 490 544" fill="none"/>
+    <line x1="467" y1="572" x2="467" y2="588"/>
+    <line x1="455" y1="588" x2="479" y2="588"/>
+  </g>
+
+  <!-- Speaker icon (Violet) -->
+  <g stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="528,538 544,538 564,520 564,584 544,566 528,566" fill="#9b6be8"/>
+    <path d="M 574 538 C 580 545 580 559 574 566" fill="none"/>
+    <path d="M 583 530 C 593 542 593 562 583 574" fill="none"/>
+  </g>
+
+  <!-- ================= HORIZONTAL DASHED CONNECTORS ================= -->
   <g fill="none" stroke="#111827" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Top Left: Lavender bar -> USB Plug-in Event -->
-    <polyline points="458,274 458,148 364,148" stroke-dasharray="6 5"/>
-    <polyline points="373,140 364,148 373,156"/>
+    <!-- Top Left: USB Plug -> USB Plug-in Event -->
+    <line x1="472" y1="148" x2="362" y2="148" stroke-dasharray="6 5"/>
+    <polyline points="371,140 362,148 371,156"/>
 
-    <!-- Mid Left: Coral bar -> Auto-Switch Filter -->
-    <line x1="544" y1="316" x2="364" y2="316" stroke-dasharray="6 5"/>
-    <polyline points="373,308 364,316 373,324"/>
+    <!-- Top Right: USB Plug -> Event Listener -->
+    <line x1="552" y1="148" x2="662" y2="148" stroke-dasharray="6 5"/>
+    <polyline points="653,140 662,148 653,156"/>
 
-    <!-- Bottom Left: Royal Blue column -> Tray & Pause -->
-    <polyline points="425,352 425,544 364,544" stroke-dasharray="6 5"/>
-    <polyline points="373,536 364,544 373,552"/>
+    <!-- Mid Left: Shield -> Auto-Switch Filter -->
+    <line x1="444" y1="352" x2="362" y2="352" stroke-dasharray="6 5"/>
+    <polyline points="371,344 362,352 371,360"/>
 
-    <!-- Top Right: Green bar -> Event Listener -->
-    <polyline points="570,294 570,148 660,148" stroke-dasharray="6 5"/>
-    <polyline points="651,140 660,148 651,156"/>
+    <!-- Mid Right: Shield -> Device Lock -->
+    <line x1="580" y1="352" x2="662" y2="352" stroke-dasharray="6 5"/>
+    <polyline points="653,344 662,352 653,360"/>
 
-    <!-- Mid Right: Sky Blue area -> Device Lock -->
-    <line x1="546" y1="363" x2="660" y2="363" stroke-dasharray="6 5"/>
-    <polyline points="651,355 660,363 651,371"/>
+    <!-- Bottom Left: Mic -> Tray & Pause -->
+    <line x1="432" y1="556" x2="362" y2="556" stroke-dasharray="6 5"/>
+    <polyline points="371,548 362,556 371,564"/>
 
-    <!-- Bottom Right: Violet bar -> Local & Offline -->
-    <polyline points="512,416 512,550 660,550" stroke-dasharray="6 5"/>
-    <polyline points="651,542 660,550 651,558"/>
+    <!-- Bottom Right: Speaker -> Local & Offline -->
+    <line x1="600" y1="556" x2="662" y2="556" stroke-dasharray="6 5"/>
+    <polyline points="653,548 662,556 653,564"/>
   </g>
 </svg>
