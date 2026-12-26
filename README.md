@@ -8,8 +8,7 @@ Lightweight, zero-dependency Windows utility that stops Windows from automatical
 
 ## Quick Start (Windows 10 / 11)
 
-1. Download the latest ZIP from [**Releases**](https://github.com/Aijul/SoundGuard/releases) (no Git required) and extract it to a permanent folder (for example `C:\Tools\SoundGuard\`).
-   - *Tip:* If Windows marks the downloaded ZIP as coming from the internet, right-click the ZIP → **Properties** → check **Unblock** → **OK** before extracting.
+1. Download the latest ZIP from [**Releases**](https://github.com/Aijul/SoundGuard/releases) and extract it.
 2. Double-click **`Install.bat`** and choose an option:
    - **`1` — Quick Install (recommended):** Immediately protects your current default microphone, sets up automatic startup at login, and starts Sound Guard in your system tray.
    - **`2` — Setup Install (choose devices):** Lists all your connected microphones (and optionally speakers/headphones) so you can pick the exact device(s) to lock — great if you have many audio devices.
@@ -21,7 +20,7 @@ Whenever you plug in a USB device that exposes audio endpoints (PlayStation Dual
 
 ## Key Features
 
-- **Instant, event-driven protection (0% idle CPU):** Subscribes directly to Windows Core Audio notifications (`IMMNotificationClient`) instead of polling every second. Reverts unwanted auto-switches in milliseconds — before Discord or a game grabs the wrong mic.
+- **Instant, event-driven protection:** Runs directly to Windows Core Audio notifications (`IMMNotificationClient`) instead of polling every second. Reverts unwanted auto-switches in milliseconds — before Discord or a game grabs the wrong mic.
 - **Zero dependencies & zero internet downloads:** Uses built-in Windows Core Audio COM interfaces (`IMMDeviceEnumerator`, `IMMNotificationClient`, `IPolicyConfig`) via inline C#. No third-party PowerShell modules, no NuGet downloads.
 - **Guards microphones and (optionally) speakers/headphones:** Microphones are guarded by default; enable speaker/headphone protection during Setup Install or toggle it anytime from the tray icon.
 - **System tray icon with quick Pause / Resume:** Right-click the tray icon to see your locked mic, pause for 15 minutes / 1 hour / indefinitely, toggle output guarding, or open the log file.
