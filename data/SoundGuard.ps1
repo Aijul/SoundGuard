@@ -1603,11 +1603,11 @@ function Invoke-QuickInstall {
 
     Start-Sleep -Seconds 2
 
-    [Console]::WriteLine('')
-    [Console]::WriteLine('Quick Install complete!')
+    Write-Output ''
+    Write-Output 'Quick Install complete!'
     Show-SoundGuardStatus
-    [Console]::WriteLine('')
-    [Console]::WriteLine('Sound Guard is now running in your system tray and will start at login.')
+    Write-Output ''
+    Write-Output 'Sound Guard is now running in your system tray and will start at login.'
 }
 
 function Select-AudioDevicePrompt {
@@ -1622,14 +1622,14 @@ function Select-AudioDevicePrompt {
 
     $devices = [SoundGuard.CoreAudio.CoreAudioApi]::ListDevices($Flow)
     if ($devices.Count -eq 0) {
-        [Console]::WriteLine(('No active {0} devices found. Using auto-guard mode.' -f $Label))
+        Write-Information -MessageData ('No active {0} devices found. Using auto-guard mode.' -f $Label) -InformationAction Continue
         return @{ Enabled = $true; Preferred = '' }
     }
 
-    [Console]::WriteLine('')
-    [Console]::WriteLine(('Select your preferred {0}:' -f $Label))
-    [Console]::WriteLine(('  [0] Auto-guard (protect whichever {0} is currently default)' -f $Label))
-    [Console]::WriteLine(('  [S] Skip (do not guard {0})' -f $Label))
+    Write-Information -MessageData '' -InformationAction Continue
+    Write-Information -MessageData ('Select your preferred {0}:' -f $Label) -InformationAction Continue
+    Write-Information -MessageData ('  [0] Auto-guard (protect whichever {0} is currently default)' -f $Label) -InformationAction Continue
+    Write-Information -MessageData ('  [S] Skip (do not guard {0})' -f $Label) -InformationAction Continue
 
     $defaultIdx = 0
     for ($i = 0; $i -lt $devices.Count; $i++) {
@@ -1638,10 +1638,10 @@ function Select-AudioDevicePrompt {
         if ($devices[$i].Default) {
             $defaultIdx = $num
         }
-        [Console]::WriteLine(('  [{0}] {1}{2}' -f $num, $devices[$i].Name, $tag))
+        Write-Information -MessageData ('  [{0}] {1}{2}' -f $num, $devices[$i].Name, $tag) -InformationAction Continue
     }
 
-    [Console]::WriteLine('')
+    Write-Information -MessageData '' -InformationAction Continue
     $prompt = if ($defaultIdx -gt 0) {
         "Enter choice (0-$($devices.Count), S to skip, Enter for [$defaultIdx])"
     } else {
@@ -1669,7 +1669,7 @@ function Select-AudioDevicePrompt {
                 return @{ Enabled = $true; Preferred = $devices[$parsed - 1].Name }
             }
         }
-        [Console]::WriteLine(('Invalid choice. Enter 0-{0}, S to skip, or press Enter.' -f $devices.Count))
+        Write-Information -MessageData ('Invalid choice. Enter 0-{0}, S to skip, or press Enter.' -f $devices.Count) -InformationAction Continue
     }
 }
 
@@ -1694,7 +1694,7 @@ function Invoke-SetupInstall {
     Save-SoundGuardConfig -Path $ConfigPath -Config $cfg
 
     $installedScript = Install-SoundGuardScript
-    [Console]::WriteLine('')
+    Write-Output ''
     Register-SoundGuardTask -ScriptPath $installedScript
 
     Start-Process -FilePath 'powershell.exe' -ArgumentList @(
@@ -1706,11 +1706,11 @@ function Invoke-SetupInstall {
 
     Start-Sleep -Seconds 2
 
-    [Console]::WriteLine('')
-    [Console]::WriteLine('Setup Install complete!')
+    Write-Output ''
+    Write-Output 'Setup Install complete!'
     Show-SoundGuardStatus
-    [Console]::WriteLine('')
-    [Console]::WriteLine('Sound Guard is now running in your system tray and will start at login.')
+    Write-Output ''
+    Write-Output 'Sound Guard is now running in your system tray and will start at login.'
 }
 
 function Register-SoundGuardTask {
