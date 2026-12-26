@@ -1427,6 +1427,7 @@ function Send-SoundGuardSignal {
 }
 
 function Stop-SoundGuardInstance {
+    [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseShouldProcessForStateChangingFunctions', '', Justification = 'Internal CLI stop handler.')]
     [CmdletBinding()]
     param()
 
@@ -1731,6 +1732,7 @@ function Unregister-SoundGuardTask {
 }
 
 function New-TrayIconBitmap {
+    [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseShouldProcessForStateChangingFunctions', '', Justification = 'Creates an in-memory Drawing.Icon without changing system state.')]
     [CmdletBinding()]
     param(
         [bool]$Paused
@@ -1783,6 +1785,7 @@ function New-TrayIconBitmap {
 }
 
 function Start-SoundGuardTrayLoop {
+    [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseShouldProcessForStateChangingFunctions', '', Justification = 'Starts internal UI message loop.')]
     [CmdletBinding()]
     param(
         [Parameter(Mandatory = $true)]
