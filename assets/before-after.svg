@@ -1,87 +1,94 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340" role="img" aria-label="Before and After Sound Guard comparison">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#1e293b"/>
-    </linearGradient>
-    <linearGradient id="redHeader" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#dc2626"/>
-      <stop offset="100%" stop-color="#ef4444"/>
-    </linearGradient>
-    <linearGradient id="greenHeader" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#059669"/>
-      <stop offset="100%" stop-color="#10b981"/>
-    </linearGradient>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 720" width="1024" height="720" role="img" aria-label="How Sound Guard works diagram">
+  <!-- Clean light canvas -->
+  <rect x="0" y="0" width="1024" height="720" rx="28" fill="#f3f5f8"/>
 
-  <rect width="880" height="340" rx="14" fill="url(#bg)"/>
+  <!-- ================= LEFT CARDS ================= -->
 
-  <!-- Title -->
-  <text x="440" y="34" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">
-    Sound Guard — Stop Windows USB Audio Hijacking
-  </text>
+  <!-- Top Left: USB Plug-in Event (Lavender) -->
+  <rect x="72" y="64" width="280" height="168" rx="12" fill="#f8fafc" stroke="#c7b2f0" stroke-width="2.5"/>
+  <text x="98" y="106" fill="#111827" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="21" font-weight="700">USB Plug-in Event</text>
+  <text x="98" y="138" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">Triggers when a headset,</text>
+  <text x="98" y="162" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">controller, webcam, or dock</text>
+  <text x="98" y="186" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">connects to Windows</text>
 
-  <!-- LEFT CARD: WITHOUT SOUND GUARD -->
-  <rect x="24" y="54" width="404" height="262" rx="10" fill="#111827" stroke="#334155" stroke-width="1.5"/>
-  <rect x="24" y="54" width="404" height="36" rx="10" fill="url(#redHeader)"/>
-  <rect x="24" y="76" width="404" height="14" fill="url(#redHeader)"/>
-  <text x="42" y="78" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">
-    ✕  WITHOUT SOUND GUARD
-  </text>
+  <!-- Mid Left: Auto-Switch Filter (Coral) -->
+  <rect x="72" y="262" width="280" height="168" rx="12" fill="#f8fafc" stroke="#ee7c6d" stroke-width="2.5"/>
+  <text x="98" y="304" fill="#111827" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="21" font-weight="700">Auto-Switch Filter</text>
+  <text x="98" y="336" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">Catches unwanted Windows</text>
+  <text x="98" y="360" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">switches and reverts them</text>
+  <text x="98" y="384" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">in under 10 milliseconds</text>
 
-  <!-- Step 1 -->
-  <rect x="44" y="106" width="364" height="44" rx="7" fill="#1e293b" stroke="#475569"/>
-  <text x="58" y="125" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600">1. BEFORE PLUG-IN</text>
-  <text x="58" y="142" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="13">Default Mic:  Desk Mic (USB Audio Interface)</text>
+  <!-- Bottom Left: Tray & Pause (Royal Blue) -->
+  <rect x="72" y="460" width="280" height="168" rx="12" fill="#f8fafc" stroke="#528ce0" stroke-width="2.5"/>
+  <text x="98" y="502" fill="#111827" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="21" font-weight="700">Tray &amp; Pause</text>
+  <text x="98" y="534" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">Right-click the tray icon</text>
+  <text x="98" y="558" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">to pause, resume, or toggle</text>
+  <text x="98" y="582" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">mic and speaker guard</text>
 
-  <!-- Arrow -->
-  <line x1="226" y1="150" x2="226" y2="168" stroke="#64748b" stroke-width="2"/>
-  <polygon points="220,164 232,164 226,172" fill="#64748b"/>
+  <!-- ================= RIGHT CARDS ================= -->
 
-  <!-- Step 2 -->
-  <rect x="44" y="174" width="364" height="44" rx="7" fill="#1e293b" stroke="#f59e0b"/>
-  <text x="58" y="193" fill="#fbbf24" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600">2. USB DEVICE PLUGGED IN</text>
-  <text x="58" y="210" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="13">PS5 Controller / Webcam / Dock connected</text>
+  <!-- Top Right: Event Listener (Green) -->
+  <rect x="672" y="64" width="280" height="168" rx="12" fill="#f8fafc" stroke="#75c24a" stroke-width="2.5"/>
+  <text x="698" y="106" fill="#111827" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="21" font-weight="700">Event Listener</text>
+  <text x="698" y="138" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">Subscribes to Windows Core</text>
+  <text x="698" y="162" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">Audio notifications with</text>
+  <text x="698" y="186" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">0% CPU while idle</text>
 
-  <!-- Arrow -->
-  <line x1="226" y1="218" x2="226" y2="236" stroke="#ef4444" stroke-width="2"/>
-  <polygon points="220,232 232,232 226,240" fill="#ef4444"/>
+  <!-- Mid Right: Device Lock (Sky Blue) -->
+  <rect x="672" y="258" width="280" height="168" rx="12" fill="#f8fafc" stroke="#8fc1eb" stroke-width="2.5"/>
+  <text x="698" y="300" fill="#111827" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="21" font-weight="700">Device Lock</text>
+  <text x="698" y="332" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">Protects both Default and</text>
+  <text x="698" y="356" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">Communications mic and</text>
+  <text x="698" y="380" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">speakers simultaneously</text>
 
-  <!-- Step 3 -->
-  <rect x="44" y="242" width="364" height="58" rx="7" fill="#2b1215" stroke="#ef4444"/>
-  <text x="58" y="261" fill="#fca5a5" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">3. WINDOWS SILENTLY SWITCHES DEFAULT</text>
-  <text x="58" y="278" fill="#fecaca" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">Default Mic:  Wireless Controller Mic</text>
-  <text x="58" y="293" fill="#f87171" font-family="Segoe UI, Arial, sans-serif" font-size="11">Discord / game / meeting grabs the wrong mic</text>
+  <!-- Bottom Right: Local Logs & Config (Violet) -->
+  <rect x="672" y="452" width="280" height="196" rx="12" fill="#f8fafc" stroke="#9e74d9" stroke-width="2.5"/>
+  <text x="698" y="494" fill="#111827" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="21" font-weight="700">Local &amp; Offline</text>
+  <text x="698" y="526" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">Zero internet downloads or</text>
+  <text x="698" y="550" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">third-party modules —</text>
+  <text x="698" y="574" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">config and logs stay local</text>
+  <text x="698" y="598" fill="#1f2937" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16">in %LOCALAPPDATA%</text>
 
-  <!-- RIGHT CARD: WITH SOUND GUARD -->
-  <rect x="452" y="54" width="404" height="262" rx="10" fill="#111827" stroke="#334155" stroke-width="1.5"/>
-  <rect x="452" y="54" width="404" height="36" rx="10" fill="url(#greenHeader)"/>
-  <rect x="452" y="76" width="404" height="14" fill="url(#greenHeader)"/>
-  <text x="470" y="78" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">
-    ✓  WITH SOUND GUARD (EVENT-DRIVEN)
-  </text>
+  <!-- ================= CENTER BLOCK DIAGRAM ================= -->
+  <g stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round">
+    <!-- Top bar: Lavender (USB Plug-in Event) -->
+    <path d="M 400 264 H 624 Q 632 264 632 272 V 284 H 392 V 272 Q 392 264 400 264 Z" fill="#cbb5f5"/>
+    <!-- Second bar: Green (Event Listener) -->
+    <rect x="392" y="284" width="240" height="20" fill="#72c444"/>
+    <!-- Left column: Royal Blue (Tray & Pause) -->
+    <rect x="392" y="304" width="66" height="94" fill="#3b82f6"/>
+    <!-- Inner top bar: Coral (Auto-Switch Filter) -->
+    <rect x="458" y="304" width="174" height="24" fill="#f26d5b"/>
+    <!-- Main area: Sky Blue (Device Lock) -->
+    <rect x="458" y="328" width="174" height="70" fill="#90caf9"/>
+    <!-- Bottom bar: Violet (Local & Offline) -->
+    <path d="M 392 398 H 632 V 426 Q 632 434 624 434 H 400 Q 392 434 392 426 Z" fill="#9b6be8"/>
+  </g>
 
-  <!-- Step 1 -->
-  <rect x="472" y="106" width="364" height="44" rx="7" fill="#1e293b" stroke="#475569"/>
-  <text x="486" y="125" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600">1. IDLE AT 0% CPU (CORE AUDIO LISTENER)</text>
-  <text x="486" y="142" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="13">Locked Mic:  Desk Mic (USB Audio Interface)</text>
+  <!-- ================= DASHED CONNECTORS & OPEN ARROWS ================= -->
+  <g fill="none" stroke="#111827" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Top Left: Lavender bar -> USB Plug-in Event -->
+    <polyline points="458,274 458,148 364,148" stroke-dasharray="6 5"/>
+    <polyline points="373,140 364,148 373,156"/>
 
-  <!-- Arrow -->
-  <line x1="654" y1="150" x2="654" y2="168" stroke="#64748b" stroke-width="2"/>
-  <polygon points="648,164 660,164 654,172" fill="#64748b"/>
+    <!-- Mid Left: Coral bar -> Auto-Switch Filter -->
+    <line x1="544" y1="316" x2="364" y2="316" stroke-dasharray="6 5"/>
+    <polyline points="373,308 364,316 373,324"/>
 
-  <!-- Step 2 -->
-  <rect x="472" y="174" width="364" height="44" rx="7" fill="#1e293b" stroke="#38bdf8"/>
-  <text x="486" y="193" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600">2. USB PLUG-IN → WINDOWS FIRES EVENT</text>
-  <text x="486" y="210" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="13">IMMNotificationClient catches switch in &lt;10 ms</text>
+    <!-- Bottom Left: Royal Blue column -> Tray & Pause -->
+    <polyline points="425,352 425,544 364,544" stroke-dasharray="6 5"/>
+    <polyline points="373,536 364,544 373,552"/>
 
-  <!-- Arrow -->
-  <line x1="654" y1="218" x2="654" y2="236" stroke="#10b981" stroke-width="2"/>
-  <polygon points="648,232 660,232 654,240" fill="#10b981"/>
+    <!-- Top Right: Green bar -> Event Listener -->
+    <polyline points="570,294 570,148 660,148" stroke-dasharray="6 5"/>
+    <polyline points="651,140 660,148 651,156"/>
 
-  <!-- Step 3 -->
-  <rect x="472" y="242" width="364" height="58" rx="7" fill="#0d281f" stroke="#10b981"/>
-  <text x="486" y="261" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">3. INSTANTLY REVERTED</text>
-  <text x="486" y="278" fill="#d1fae5" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">Default Mic:  Desk Mic (USB Audio Interface)</text>
-  <text x="486" y="293" fill="#34d399" font-family="Segoe UI, Arial, sans-serif" font-size="11">Logged to %LOCALAPPDATA%\SoundGuard\soundguard.log</text>
+    <!-- Mid Right: Sky Blue area -> Device Lock -->
+    <line x1="546" y1="363" x2="660" y2="363" stroke-dasharray="6 5"/>
+    <polyline points="651,355 660,363 651,371"/>
+
+    <!-- Bottom Right: Violet bar -> Local & Offline -->
+    <polyline points="512,416 512,550 660,550" stroke-dasharray="6 5"/>
+    <polyline points="651,542 660,550 651,558"/>
+  </g>
 </svg>
