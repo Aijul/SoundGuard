@@ -17,7 +17,7 @@ powershell.exe -NoProfile -Command "Unblock-File -LiteralPath '%PS_SCRIPT%' -Err
 :menu
 cls
 echo ============================================================
-echo   Sound Guard v0.4.0
+echo   Sound Guard v0.4.5
 echo   Stop Windows from hijacking your audio devices on USB plug-in
 echo ============================================================
 echo.

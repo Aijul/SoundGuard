@@ -8,10 +8,30 @@ Lightweight, zero-dependency Windows utility that stops Windows from automatical
 
 ## Quick Start (Windows 10 / 11)
 
+### Option 1: One-Line Install (PowerShell — recommended)
+
+Open **PowerShell** and paste:
+
+```powershell
+irm https://raw.githubusercontent.com/Aijul/SoundGuard/main/install.ps1 | iex
+```
+
+This downloads Sound Guard to `%LOCALAPPDATA%\SoundGuard\`, immediately protects your current default microphone and speakers/headphones, sets up automatic startup at login, and starts Sound Guard in your system tray.
+
+Want to choose specific devices instead (**Setup Install**)?
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Aijul/SoundGuard/main/install.ps1))) -Setup
+```
+
+*(You can also pin a specific release tag with `-Version v0.4.5`.)*
+
+### Option 2: Download ZIP (offline / inspect first)
+
 1. Download the latest ZIP from [**Releases**](https://github.com/Aijul/SoundGuard/releases) and extract it.
 2. Double-click **`Install.bat`** and choose an option:
-   - **`1` — Quick Install (recommended):** Immediately protects your current default microphone, sets up automatic startup at login, and starts Sound Guard in your system tray.
-   - **`2` — Setup Install (choose devices):** Lists all your connected microphones (and optionally speakers/headphones) so you can pick the exact device(s) to lock — great if you have many audio devices.
+   - **`1` — Quick Install (recommended):** Immediately protects your current default microphone and speakers/headphones, sets up automatic startup at login, and starts Sound Guard in your system tray.
+   - **`2` — Setup Install (choose devices):** Lists all your connected microphones and speakers/headphones so you can pick the exact device(s) to lock — great if you have many audio devices.
    - **`3` — Uninstall Sound Guard:** Stops Sound Guard and removes it from Windows startup.
 
 ## The Problem
@@ -33,11 +53,11 @@ Transparency matters for any background Windows utility. Here is the exact footp
 
 | Sound Guard DOES | Sound Guard DOES NOT |
 | --- | --- |
-| Listen to Windows Core Audio endpoint events (`IMMNotificationClient`) | Connect to the internet, check for updates, or send telemetry |
+| Listen to Windows Core Audio endpoint events (`IMMNotificationClient`) | Connect to the internet once installed, check for updates, or send telemetry |
 | Restore your default audio device via `IPolicyConfig::SetDefaultEndpoint` | Download third-party modules or binaries |
 | Store config, state, and a rotating log in `%LOCALAPPDATA%\SoundGuard\` | Record, listen to, or inspect any audio stream |
 | Register a current-user Task Scheduler task (`SoundGuard`) when you install | Require Administrator privileges or modify system drivers/registry keys |
-| Run a single transparent `data\SoundGuard.ps1` script you can read in any editor | Use obfuscation, base64 payloads, `Invoke-Expression`, or `-ExecutionPolicy Bypass` |
+| Run a single transparent `data\SoundGuard.ps1` script you can read in any editor | Use obfuscation, base64 payloads, `Invoke-Expression`, or `-ExecutionPolicy Bypass` in `SoundGuard.ps1` |
 
 ## System Tray & Manual Switches
 
@@ -54,7 +74,7 @@ Right-click the green shield icon in your Windows notification area to:
 
 ## Advanced CLI Options
 
-Power users can run `data\sound_guard.bat` from Command Prompt or PowerShell:
+Power users can run `sound_guard.bat` from Command Prompt or PowerShell (installed at `%LOCALAPPDATA%\SoundGuard\sound_guard.bat`, or `data\sound_guard.bat` in the ZIP):
 
 ```bat
 data\sound_guard.bat             :: Start Sound Guard with system tray icon
@@ -99,12 +119,20 @@ Settings are stored in `%LOCALAPPDATA%\SoundGuard\config.json` (see [`data\confi
 
 ## Uninstall
 
-Double-click **`Install.bat`** and choose option **`3` (Uninstall Sound Guard)**. It stops Sound Guard, removes the `SoundGuard` Task Scheduler task (and any legacy v1 Startup-folder copy), and leaves your audio settings untouched. You can optionally delete `%LOCALAPPDATA%\SoundGuard\` to remove config and log files.
+- **PowerShell one-liner:**
+  ```powershell
+  & ([scriptblock]::Create((irm https://raw.githubusercontent.com/Aijul/SoundGuard/main/install.ps1))) -Uninstall
+  ```
+  Add `-Purge` to also delete `%LOCALAPPDATA%\SoundGuard\` (config and log files).
+- **From the ZIP:** Double-click **`Install.bat`** and choose option **`3` (Uninstall Sound Guard)**.
+
+Both methods stop Sound Guard, remove the `SoundGuard` Task Scheduler task (and any legacy v1 Startup-folder copy), and leave your audio settings untouched.
 
 ## Folder Structure
 
 ```text
 SoundGuard/
+├── install.ps1      ← One-line PowerShell installer / uninstaller
 ├── Install.bat      ← Double-click to install, configure devices, or uninstall
 ├── README.md        ← Documentation
 ├── LICENSE          ← MIT License

@@ -47,7 +47,7 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-$script:AppVersion = '0.4.0'
+$script:AppVersion = '0.4.5'
 $script:TaskName = 'SoundGuard'
 $script:MutexName = 'Local\SoundGuardMutex'
 $script:StopEventName = 'Local\SoundGuardStopEvent'

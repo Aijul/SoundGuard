@@ -31,7 +31,7 @@ body:
     attributes:
       label: Sound Guard Version
       description: Output of `data\sound_guard.bat --version`
-      placeholder: Sound Guard v0.4.0
+      placeholder: Sound Guard v0.4.5
     validations:
       required: true
 
