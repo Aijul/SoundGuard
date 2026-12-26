@@ -4,7 +4,7 @@
 
 Lightweight, zero-dependency Windows utility that stops Windows from automatically hijacking your default audio input (microphone) — and optionally your output (speakers/headphones) — whenever a USB device is plugged in.
 
-![Before and After Sound Guard](assets/before-after.svg)
+![How Sound Guard works](assets/how-it-works.svg)
 
 ## Quick Start (Windows 10 / 11)
 
