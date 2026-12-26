@@ -11,7 +11,6 @@ Whenever you plug in a USB device that exposes a microphone (controllers like Pl
 - **Zero-config USB plug-in guard:** Watches your active Windows Recording devices. Whenever any audio input device appears (whether brand new or an old USB device plugged back in), Sound Guard detects the arrival and immediately reverts any automatic Windows switch back to your previous Default and Communications microphone.
 - **Respects your manual choices:** If you intentionally switch microphones in Windows Sound Settings to a device that is already connected, Sound Guard adopts your new choice and protects it going forward.
 - **Optional preferred mic lock:** Optionally set `SG_PREFERRED_MIC` inside `sound_guard.bat` (e.g., `HyperX`, `Yeti`, `Realtek`) to always lock your input to that microphone whenever it is connected.
-- **100% open source & readable:** Plain Windows `.bat` + embedded PowerShell scripts — no compiled binaries, no background services, no bloat.
 
 ## Quick Start (Windows 10 / 11)
 
